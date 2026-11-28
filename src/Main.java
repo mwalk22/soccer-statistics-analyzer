@@ -40,7 +40,7 @@ public class Main {
                     comparePlayers(scanner, players);
                     break;
                 case "5":
-                    System.out.println("Ranking feature coming soon.");
+                    rankPlayers(scanner, players);
                     break;
                 case "6":
                     savePlayers(players);
@@ -173,6 +173,47 @@ public class Main {
         System.out.println("Assists         " + first.getAssists() + "                "
                 + second.getAssists());
     }
+    private static void rankPlayers(Scanner scanner, ArrayList<Player> players) {
+    if (players.isEmpty()) {
+        System.out.println("No players available to rank.");
+        return;
+    }
+
+    System.out.println("\n=== Rank Players ===");
+    System.out.println("1. Goals");
+    System.out.println("2. Assists");
+    System.out.println("3. Appearances");
+    System.out.print("Choose a statistic: ");
+
+    String choice = scanner.nextLine();
+
+    ArrayList<Player> rankedPlayers = new ArrayList<>(players);
+
+    switch (choice) {
+        case "1":
+            rankedPlayers.sort((p1, p2) ->
+                    Integer.compare(p2.getGoals(), p1.getGoals()));
+            System.out.println("\n=== Rankings by Goals ===");
+            break;
+        case "2":
+            rankedPlayers.sort((p1, p2) ->
+                    Integer.compare(p2.getAssists(), p1.getAssists()));
+            System.out.println("\n=== Rankings by Assists ===");
+            break;
+        case "3":
+            rankedPlayers.sort((p1, p2) ->
+                    Integer.compare(p2.getAppearances(), p1.getAppearances()));
+            System.out.println("\n=== Rankings by Appearances ===");
+            break;
+        default:
+            System.out.println("Invalid ranking option.");
+            return;
+    }
+
+    for (int i = 0; i < rankedPlayers.size(); i++) {
+        System.out.println((i + 1) + ". " + rankedPlayers.get(i));
+    }
+}
 
     private static int readPlayerNumber(Scanner scanner, int playerCount, String prompt) {
         while (true) {
