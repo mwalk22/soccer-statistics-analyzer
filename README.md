@@ -64,10 +64,10 @@ Soccer-Statistics-Analyzer/
 │   └── Player.java
 ├── tests/
 ├── docs/
-│   ├── Project-Design.pdf
-│   ├── MVP-Scope.pdf
-│   ├── Soccer-Statistics-Analyzer-Architecture.drawio
-│   └── Soccer-Statistics-Analyzer-Architecture.png
+│   ├── SoccerStatisticsAnalyzer.pdf
+│   ├── MVP-Scope.md
+│   ├── SoccerStatisticsAnalyzerArchitecture.drawio
+│   └── SoccerStatisticsAnalyzerArchitecture.png
 └── data/
     └── players.csv
 ```
