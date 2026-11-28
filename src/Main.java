@@ -183,6 +183,7 @@ public class Main {
     System.out.println("1. Goals");
     System.out.println("2. Assists");
     System.out.println("3. Appearances");
+    System.out.println("4. Goals per appearance");
     System.out.print("Choose a statistic: ");
 
     String choice = scanner.nextLine();
@@ -205,14 +206,34 @@ public class Main {
                     Integer.compare(p2.getAppearances(), p1.getAppearances()));
             System.out.println("\n=== Rankings by Appearances ===");
             break;
+	case "4":
+	    rankedPlayers.sort((p1, p2) ->
+		Double.compare(goalRate(p2), goalRate(p1)));
+	    System.out.println("\n=== Rankings by Goals per Appearance ===");
+	    break;
         default:
             System.out.println("Invalid ranking option.");
             return;
     }
 
     for (int i = 0; i < rankedPlayers.size(); i++) {
-        System.out.println((i + 1) + ". " + rankedPlayers.get(i));
+	Player player = rankedPlayers.get(i);
+        System.out.print((i + 1) + ". " + player);
+
+   	 if (choice.equals("4")) {
+            System.out.printf(" - Goals per appearance: %.3f%n", goalRate(player));
+    	} else {
+            System.out.println();
+    	}
     }
+}
+
+private static double goalRate(Player player) {
+    if (player.getAppearances() == 0) {
+        return 0.0;
+    }
+
+    return (double) player.getGoals() / player.getAppearances();
 }
 
     private static int readPlayerNumber(Scanner scanner, int playerCount, String prompt) {
