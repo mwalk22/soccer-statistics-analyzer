@@ -1,5 +1,9 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,7 +18,8 @@ public class Main {
             System.out.println("3. Search players");
             System.out.println("4. Compare players");
             System.out.println("5. Rank players");
-            System.out.println("6. Exit");
+            System.out.println("6. Save players");
+            System.out.println("7. Exit");
             System.out.print("Select an option: ");
 
             String choice = scanner.nextLine();
@@ -36,11 +41,14 @@ public class Main {
                     System.out.println("Ranking feature coming soon.");
                     break;
                 case "6":
+                    savePlayers(players);
+                    break;
+                case "7":
                     running = false;
                     System.out.println("Exiting Soccer Statistics Analyzer.");
                     break;
                 default:
-                    System.out.println("Invalid option. Please select 1-6.");
+                    System.out.println("Invalid option. Please select 1-7.");
             }
         }
 
@@ -99,5 +107,34 @@ public class Main {
         for (Player player : players) {
             System.out.println(player);
         }
+    }
+
+    private static void savePlayers(ArrayList<Player> players) {
+        File directory = new File("data");
+
+        if (!directory.exists() && !directory.mkdirs()) {
+            System.out.println("Could not create data directory.");
+            return;
+        }
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter("data/players.csv"))) {
+            writer.println("name,team,appearances,goals,assists");
+
+            for (Player player : players) {
+                writer.println(escapeCsv(player.getName()) + ","
+                        + escapeCsv(player.getTeam()) + ","
+                        + player.getAppearances() + ","
+                        + player.getGoals() + ","
+                        + player.getAssists());
+            }
+
+            System.out.println("Players saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Error saving player data: " + e.getMessage());
+        }
+    }
+
+    private static String escapeCsv(String value) {
+        return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 }
