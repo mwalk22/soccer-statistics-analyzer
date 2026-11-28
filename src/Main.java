@@ -34,7 +34,7 @@ public class Main {
                     displayPlayers(players);
                     break;
                 case "3":
-                    System.out.println("Search feature coming soon.");
+                    searchPlayers(scanner, players);
                     break;
                 case "4":
                     System.out.println("Comparison feature coming soon.");
@@ -111,6 +111,35 @@ public class Main {
         }
     }
 
+    private static void searchPlayers(Scanner scanner, ArrayList<Player> players) {
+        if (players.isEmpty()) {
+            System.out.println("No players available to search.");
+            return;
+        }
+
+        System.out.print("Enter a player name or team to search: ");
+        String query = scanner.nextLine().trim().toLowerCase();
+
+        if (query.isEmpty()) {
+            System.out.println("Search term cannot be empty.");
+            return;
+        }
+
+        boolean found = false;
+
+        for (Player player : players) {
+            if (player.getName().toLowerCase().contains(query)
+                    || player.getTeam().toLowerCase().contains(query)) {
+                System.out.println(player);
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No players matched your search.");
+        }
+    }
+
     private static void savePlayers(ArrayList<Player> players) {
         File directory = new File("data");
 
@@ -146,8 +175,9 @@ public class Main {
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line = reader.readLine(); // Skip the header
+            reader.readLine(); // Skip the header
 
+            String line;
             while ((line = reader.readLine()) != null) {
                 if (line.trim().isEmpty()) {
                     continue;
