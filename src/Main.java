@@ -37,7 +37,7 @@ public class Main {
                     searchPlayers(scanner, players);
                     break;
                 case "4":
-                    System.out.println("Comparison feature coming soon.");
+                    comparePlayers(scanner, players);
                     break;
                 case "5":
                     System.out.println("Ranking feature coming soon.");
@@ -140,6 +140,59 @@ public class Main {
         }
     }
 
+    private static void comparePlayers(Scanner scanner, ArrayList<Player> players) {
+        if (players.size() < 2) {
+            System.out.println("You need at least two players to compare.");
+            return;
+        }
+
+        System.out.println("\n=== Select Players to Compare ===");
+
+        for (int i = 0; i < players.size(); i++) {
+            System.out.println((i + 1) + ". " + players.get(i).getName()
+                    + " (" + players.get(i).getTeam() + ")");
+        }
+
+        int firstChoice = readPlayerNumber(scanner, players.size(), "Select first player: ");
+        int secondChoice = readPlayerNumber(scanner, players.size(), "Select second player: ");
+
+        if (firstChoice == secondChoice) {
+            System.out.println("Please select two different players.");
+            return;
+        }
+
+        Player first = players.get(firstChoice - 1);
+        Player second = players.get(secondChoice - 1);
+
+        System.out.println("\n=== Player Comparison ===");
+        System.out.println("Statistic       " + first.getName() + "       " + second.getName());
+        System.out.println("Appearances     " + first.getAppearances() + "                "
+                + second.getAppearances());
+        System.out.println("Goals           " + first.getGoals() + "                "
+                + second.getGoals());
+        System.out.println("Assists         " + first.getAssists() + "                "
+                + second.getAssists());
+    }
+
+    private static int readPlayerNumber(Scanner scanner, int playerCount, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine();
+
+            try {
+                int choice = Integer.parseInt(input);
+
+                if (choice >= 1 && choice <= playerCount) {
+                    return choice;
+                }
+
+                System.out.println("Please select a number between 1 and " + playerCount + ".");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Enter a player number.");
+            }
+        }
+    }
+
     private static void savePlayers(ArrayList<Player> players) {
         File directory = new File("data");
 
@@ -175,7 +228,7 @@ public class Main {
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            reader.readLine(); // Skip the header
+            reader.readLine();
 
             String line;
             while ((line = reader.readLine()) != null) {
