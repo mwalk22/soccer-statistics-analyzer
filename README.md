@@ -168,7 +168,7 @@ Users can rank their database by goals, assists, or appearances. An additional f
 
 ## Demo
 
-Video walkthrough: [Watch the project demo](Link to video)
+Video walkthrough: [Watch the project demo](https://www.youtube.com/watch?v=HT3VzYx_jXM)
 
 ## Future Improvements
 
